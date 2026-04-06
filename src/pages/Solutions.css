@@ -1,0 +1,122 @@
+/* Solutions page */
+.solutions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sol-detail-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 36px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.sol-detail-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0,172,193,0.25);
+}
+
+.sol-detail-header {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.sol-detail-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sol-color, var(--accent)) 12%, white);
+  border: 1.5px solid color-mix(in srgb, var(--sol-color, var(--accent)) 25%, transparent);
+  color: var(--sol-color, var(--accent-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.sol-detail-card:hover .sol-detail-icon {
+  background: var(--sol-color, var(--accent));
+  color: #fff;
+  border-color: transparent;
+}
+
+.sol-detail-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.sol-detail-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.sol-detail-body {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 40px;
+  align-items: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.sol-sub-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.sol-feature-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.sol-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.sol-feature-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+  flex-shrink: 0;
+}
+
+.sol-brand-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.sol-cta {
+  width: 100%;
+  justify-content: center;
+  padding: 12px 20px;
+}
+
+@media (max-width: 768px) {
+  .sol-detail-card { padding: 24px; }
+  .sol-detail-body { grid-template-columns: 1fr; }
+  .sol-feature-list { grid-template-columns: 1fr; }
+  .sol-detail-header { flex-direction: column; gap: 16px; }
+}

@@ -1,0 +1,127 @@
+/* Repair & Service Page */
+.workflow-detailed {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.workflow-connector-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--border));
+  transform: translateX(-50%);
+}
+
+.workflow-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.workflow-detail-item.flow-left {
+  flex-direction: row;
+  padding-right: calc(50% + 40px);
+}
+
+.workflow-detail-item.flow-right {
+  flex-direction: row-reverse;
+  padding-left: calc(50% + 40px);
+}
+
+.workflow-detail-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  flex: 1;
+  transition: var(--transition);
+  position: relative;
+}
+
+.workflow-detail-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0,172,193,0.3);
+}
+
+.workflow-detail-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.workflow-detail-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(0,172,193,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+}
+
+.workflow-detail-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.workflow-detail-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.workflow-detail-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.workflow-dot-inner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+  box-shadow: 0 0 0 4px rgba(0,172,193,0.15);
+}
+
+.cap-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px 22px;
+  transition: var(--transition);
+}
+
+.cap-card:hover {
+  border-color: rgba(0,172,193,0.3);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  .workflow-connector-line { display: none; }
+  .workflow-detail-item,
+  .workflow-detail-item.flow-left,
+  .workflow-detail-item.flow-right {
+    flex-direction: column;
+    padding: 0;
+  }
+  .workflow-detail-dot { display: none; }
+}
