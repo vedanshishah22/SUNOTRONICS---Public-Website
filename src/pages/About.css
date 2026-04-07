@@ -10,21 +10,51 @@
 .about-stats-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 24px;
 }
 
 .about-stat-card {
   background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 28px 22px;
+  border: 1px solid rgba(0, 172, 193, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  transition: var(--transition);
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(0, 51, 102, 0.04);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.stat-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--primary);
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.stat-card-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.stat-card-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  margin-bottom: 4px;
 }
 
 .about-stat-card:hover {
-  border-color: rgba(0,172,193,0.3);
-  box-shadow: var(--shadow-sm);
+  border-color: rgba(0, 172, 193, 0.4);
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 51, 102, 0.08);
   transform: translateY(-4px);
 }
 
@@ -145,6 +175,7 @@
 
 @media (max-width: 1024px) {
   .about-story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-stats-grid { grid-template-columns: repeat(2, 1fr); }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .timeline::before { left: 20px; }
   .timeline-item { width: 85%; margin-left: 50px !important; margin-right: 0 !important; }
@@ -154,4 +185,90 @@
 @media (max-width: 640px) {
   .about-stats-grid { grid-template-columns: 1fr; }
   .services-grid { grid-template-columns: 1fr; }
+}
+
+/* Journey Glass Grid */
+.journey-grid-new {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.jn-glass-card-wrapper {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.jn-glass-card {
+  position: relative;
+  background: var(--surface-card);
+  border: 1px solid rgba(0, 172, 193, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: 0 4px 16px rgba(0, 51, 102, 0.04);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.jn-glass-card:hover {
+  border-color: rgba(0, 172, 193, 0.4);
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 51, 102, 0.08);
+  transform: translateY(-4px);
+}
+
+.jn-watermark-num {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 5.5rem;
+  font-weight: 900;
+  color: var(--primary);
+  opacity: 0.04;
+  line-height: 1;
+  z-index: -1;
+  transition: var(--transition);
+  letter-spacing: -0.02em;
+}
+
+.jn-glass-card:hover .jn-watermark-num {
+  opacity: 0.09;
+  transform: scale(1.05);
+}
+
+.jn-card-header {
+  margin-bottom: 12px;
+}
+
+.jn-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.jn-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+@media (max-width: 1024px) {
+  .journey-grid-new {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .journey-grid-new {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,38 +1,63 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, PhoneCall, Shield, Lock, Home, Wifi, Monitor, Speaker, DoorOpen } from 'lucide-react'
+import './Solutions.css'
 
 const categories = [
   {
+    icon: <PhoneCall size={26} />,
+    color: '#003366',
     name: 'Communication Systems',
+    desc: 'Enterprise-grade voice and intercom solutions for offices, hospitals and large campuses.',
     products: ['EPABX / PBX Systems', 'IP Intercom Systems', 'IP Communication Platforms', 'PA & Announcement Systems', 'Nurse Call Systems', 'Conference Systems'],
   },
   {
+    icon: <Shield size={26} />,
+    color: '#c62828',
     name: 'Electronic Security',
+    desc: 'Integrated CCTV, alarm and fire detection systems for 24/7 protection of your premises.',
     products: ['IP & Analog CCTV Systems', 'NVR / DVR Recorders', 'Intrusion Alarm Systems', 'Fire Alarm Systems', 'Perimeter Detection', 'Panic & Duress Systems'],
   },
   {
+    icon: <Lock size={26} />,
+    color: '#6a1b9a',
     name: 'Access Control',
+    desc: 'Biometric and card-based systems that control and log access across single or multi-site facilities.',
     products: ['Biometric Access Controllers', 'Card-Based Access Systems', 'Attendance Management Systems', 'Flap Barriers & Turnstiles', 'Door Controllers', 'Visitor Management'],
   },
   {
+    icon: <DoorOpen size={26} />,
+    color: '#37474f',
     name: 'Smart Entry Solutions',
+    desc: 'Modern digital locks, video door phones and gate automation for residential and commercial premises.',
     products: ['Video Door Phones', 'Digital Locks', 'Smart Doorbells', 'Gate Automation Systems', 'Fingerprint Door Locks', 'Remote Access Devices'],
   },
   {
+    icon: <Home size={26} />,
+    color: '#00695c',
     name: 'Automation & Smart Home',
+    desc: 'Smart automation systems that bring intelligent control to lighting, HVAC and energy management.',
     products: ['Smart Lighting Controllers', 'HVAC Control Systems', 'Curtain & Blind Automation', 'Scene Control Panels', 'Energy Monitoring', 'Smart Switches & Sensors'],
   },
   {
+    icon: <Wifi size={26} />,
+    color: '#1565c0',
     name: 'Networking Equipment',
+    desc: 'Structured cabling, enterprise Wi-Fi and switching infrastructure for seamless connectivity.',
     products: ['Managed & Unmanaged Switches', 'Enterprise Wi-Fi Systems', 'Routers & Firewalls', 'Structured Cabling', 'Server Racks & Cabinets', 'Fibre Optic Solutions'],
   },
   {
+    icon: <Monitor size={26} />,
+    color: '#e65100',
     name: 'Display & Projection',
+    desc: 'Professional displays, projectors and digital signage for boardrooms, education and retail.',
     products: ['Business Projectors', 'LED Displays & Panels', 'Home Theatre Projectors', 'Digital Signage Screens', 'Interactive Displays', 'Projection Screens'],
   },
   {
+    icon: <Speaker size={26} />,
+    color: '#00acc1',
     name: 'Audio Solutions',
+    desc: 'Background music, in-ceiling speakers and conference audio systems for every environment.',
     products: ['Amplifiers & Speakers', 'Background Music Systems', 'In-Ceiling Speaker Systems', 'Conference Audio Units', 'Stage & Event Systems', 'Distributed Audio Zones'],
   },
 ]
@@ -58,42 +83,55 @@ export default function Products() {
       {/* Product Categories */}
       <section className="section bg-light">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 52 }}>
+          <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <span className="section-label">Product Categories</span>
             <h2 className="section-title">Explore Our <span className="highlight">Catalogue</span></h2>
+            <p className="section-sub" style={{ margin: '0 auto' }}>
+              Eight technology categories sourced from 19+ global brands — designed, installed and maintained by our expert team.
+            </p>
           </div>
-          <div className="grid-2" style={{ gap: 24 }}>
+
+          <div className="sol-cat-grid">
             {categories.map((cat, i) => (
               <motion.div
                 key={i}
-                className="card"
-                style={{ padding: 28 }}
-                initial={{ opacity: 0, y: 24 }}
+                className="sol-cat-card"
+                style={{ '--sol-color': cat.color }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
+                transition={{ delay: i * 0.06 }}
               >
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--primary)', marginBottom: 18, paddingBottom: 12, borderBottom: '1px solid var(--border)' }}>
-                  {cat.name}
-                </h3>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {cat.products.map((p, pi) => (
-                    <li key={pi} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                      <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--accent)', flexShrink: 0 }} />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+                <div className="sol-cat-bar" />
+
+                <div className="sol-cat-header">
+                  <div className="sol-cat-icon">{cat.icon}</div>
+                  <h3 className="sol-cat-title">{cat.name}</h3>
+                  <p className="sol-cat-desc">{cat.desc}</p>
+                </div>
+
+                <div className="sol-cat-divider" />
+
+                <div className="sol-cat-features">
+                  <p className="sol-cat-sub">Products in this Category</p>
+                  <ul className="sol-cat-list">
+                    {cat.products.map((p, pi) => (
+                      <li key={pi} className="sol-cat-item">
+                        <span className="sol-cat-dot" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="sol-cat-footer">
+                  <p className="sol-cat-sub" style={{ marginBottom: 0 }}>Enquire about this category</p>
+                  <Link to="/contact" className="sol-cat-cta">
+                    Get Quote <ArrowRight size={14} />
+                  </Link>
+                </div>
               </motion.div>
             ))}
-          </div>
-          <div style={{ textAlign: 'center', marginTop: 48 }}>
-            <p style={{ color: 'var(--text-secondary)', marginBottom: 20, fontSize: '0.95rem' }}>
-              Need a specific product or want to discuss your requirements?
-            </p>
-            <Link to="/contact" className="btn-primary">
-              Submit an Enquiry <ArrowRight size={16} />
-            </Link>
           </div>
         </div>
       </section>

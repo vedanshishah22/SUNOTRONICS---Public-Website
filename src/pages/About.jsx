@@ -9,12 +9,12 @@ const fadeUp = {
 }
 
 const timeline = [
-  { year: '1992', event: 'Founded in Ahmedabad', desc: 'Started operations in telecom and communication systems.' },
-  { year: '2000', event: 'Security Systems Expansion', desc: 'Expanded into electronic security, CCTV and alarm systems.' },
-  { year: '2008', event: 'Automation Solutions', desc: 'Launched smart home and building automation division.' },
-  { year: '2014', event: 'Network Infrastructure', desc: 'Added structured cabling, LAN and enterprise networking.' },
-  { year: '2020', event: 'Service Management System', desc: 'Implemented structured repair lifecycle and AMC tracking.' },
-  { year: '2024', event: 'Digital Service Platform', desc: 'Implementing digital customer portal for self-service.' },
+  { year: '1992', title: 'Founded in Ahmedabad', desc: 'Started operations in telecom and communication systems.' },
+  { year: '2000', title: 'Security Systems Expansion', desc: 'Expanded into electronic security, CCTV and alarm systems.' },
+  { year: '2008', title: 'Automation Solutions', desc: 'Launched smart home and building automation division.' },
+  { year: '2014', title: 'Network Infrastructure', desc: 'Added structured cabling, LAN and enterprise networking.' },
+  { year: '2020', title: 'Service Management System', desc: 'Implemented structured repair lifecycle and AMC tracking.' },
+  { year: '2024', title: 'Digital Service Platform', desc: 'Implementing digital customer portal for self-service.' },
 ]
 
 const services = [
@@ -64,18 +64,18 @@ export default function About() {
               <h2 className="section-title">From Telephony to<br /><span className="highlight">Integrated Technology</span></h2>
               <div className="divider" />
               <p className="section-sub">
-                Sunotronics India Pvt. Ltd. has been serving clients in communication, surveillance, 
+                Sunotronics India Pvt. Ltd. has been serving clients in communication, surveillance,
                 automation and allied technology domains for more than three decades.
               </p>
               <p style={{ marginTop: 16, color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-                The company began with telecom systems and gradually expanded into electronic security 
-                solutions, smart automation systems and networking infrastructure. Today, the organization 
-                supports customers through system design, installation, maintenance, repair services, 
+                The company began with telecom systems and gradually expanded into electronic security
+                solutions, smart automation systems and networking infrastructure. Today, the organization
+                supports customers through system design, installation, maintenance, repair services,
                 annual service contracts and technical consultation.
               </p>
               <p style={{ marginTop: 16, color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-                The company believes that strong after-sales service builds long-term customer relationships 
-                and sustainable business growth. This service-first philosophy has made Sunotronics a trusted 
+                The company believes that strong after-sales service builds long-term customer relationships
+                and sustainable business growth. This service-first philosophy has made Sunotronics a trusted
                 partner for hundreds of businesses and residences across Gujarat.
               </p>
               <div style={{ marginTop: 32, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
@@ -95,11 +95,13 @@ export default function About() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
                 >
-                  <div className="icon-circle icon-circle-primary" style={{ width: 48, height: 48, marginBottom: 14 }}>
+                  <div className="icon-circle icon-circle-primary stat-card-icon">
                     {s.icon}
                   </div>
-                  <div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: '1.4rem', color: 'var(--primary)', marginBottom: 4 }}>{s.title}</div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{s.sub}</div>
+                  <div className="stat-card-content">
+                    <div className="stat-card-title">{s.title}</div>
+                    <div className="stat-card-sub">{s.sub}</div>
+                  </div>
                 </motion.div>
               ))}
             </div>
@@ -107,29 +109,30 @@ export default function About() {
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* Timeline / Our Journey */}
       <section className="section bg-light">
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <span className="section-label">Our Journey</span>
             <h2 className="section-title">Our <span className="highlight">Growth Timeline</span></h2>
           </div>
-          <div className="timeline">
+          <div className="journey-grid-new">
             {timeline.map((t, i) => (
               <motion.div
                 key={i}
-                className={`timeline-item ${i % 2 === 0 ? 'left' : 'right'}`}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                className="jn-glass-card-wrapper"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.08 }}
               >
-                <div className="timeline-content">
-                  <div className="timeline-year">{t.year}</div>
-                  <h3 className="timeline-event">{t.event}</h3>
-                  <p className="timeline-desc">{t.desc}</p>
+                <div className="jn-glass-card">
+                  <div className="jn-watermark-num">{t.year}</div>
+                  <div className="jn-card-header">
+                    <h3 className="jn-card-title">{t.title}</h3>
+                  </div>
+                  <p className="jn-card-desc">{t.desc}</p>
                 </div>
-                <div className="timeline-dot" />
               </motion.div>
             ))}
           </div>

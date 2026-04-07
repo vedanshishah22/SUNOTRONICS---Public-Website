@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle, ArrowRight } from 'lucide-react'
 
 const contactInfo = [
   {
@@ -79,43 +79,41 @@ export default function Contact() {
                 We\'re available Monday through Saturday during business hours. For urgent service support, call us directly.
               </p>
 
-              {contactInfo.map((info, i) => (
-                <motion.div
-                  key={i}
-                  style={{
-                    display: 'flex',
-                    gap: 16,
-                    marginBottom: 24,
-                    padding: '20px',
-                    background: '#fff',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--border)',
-                    transition: 'var(--transition)',
-                  }}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <div className="icon-circle icon-circle-primary" style={{ width: 46, height: 46, flexShrink: 0 }}>
-                    {info.icon}
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: 6 }}>{info.title}</div>
-                    {info.details.map((d, di) => (
-                      <div key={di} style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{d}</div>
-                    ))}
-                    {info.action && (
-                      <a
-                        href={info.action.href}
-                        style={{ display: 'inline-block', marginTop: 8, fontSize: '0.82rem', fontWeight: 700, color: 'var(--accent-dark)' }}
-                      >
-                        {info.action.label} →
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+                {contactInfo.map((info, i) => (
+                  <motion.div
+                    key={i}
+                    style={{
+                      display: 'flex',
+                      gap: 20,
+                      alignItems: 'flex-start',
+                    }}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                  >
+                    <div className="icon-circle icon-circle-primary" style={{ width: 42, height: 42, flexShrink: 0, background: 'rgba(0,51,102,0.05)', border: 'none', color: 'var(--primary)' }}>
+                      {info.icon}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{info.title}</div>
+                      {info.details.map((d, di) => (
+                        <div key={di} style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{d}</div>
+                      ))}
+                      {info.action && (
+                        <a
+                          href={info.action.href}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 10, fontSize: '0.85rem', fontWeight: 700, color: 'var(--accent-dark)', textDecoration: 'none' }}
+                          className="hover-arrow"
+                        >
+                          {info.action.label} <ArrowRight size={14} />
+                        </a>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
 
             {/* Right: Form */}
@@ -242,20 +240,20 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map Placeholder */}
-      <section style={{ height: 380, background: 'var(--surface-2)', position: 'relative', overflow: 'hidden' }}>
+      {/* Map Section */}
+      <section style={{ height: 450, background: 'var(--surface-2)', position: 'relative', overflow: 'hidden', borderTop: '1px solid var(--border)' }}>
         <div style={{
           position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          flexDirection: 'column', gap: 16
+          flexDirection: 'column'
         }}>
           <iframe
             title="Sunotronics Location"
             width="100%"
-            height="380"
+            height="450"
             style={{ border: 0, display: 'block' }}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=Moonlight+Complex,Gurukul,Ahmedabad,Gujarat"
+            src="https://www.google.com/maps?q=Sunotronics,Moonlight+Complex,+3rd+Floor,+Drive+In+Rd,+Near+Well+Ness+Hospital,+Nilmani+Society,+Memnagar,+Ahmedabad,+Gujarat+380052&output=embed"
           />
         </div>
       </section>

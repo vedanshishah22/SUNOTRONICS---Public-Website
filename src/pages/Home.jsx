@@ -3,9 +3,11 @@ import { motion } from 'framer-motion'
 import {
   ArrowRight, Shield, Cpu, Wifi, Wrench, PhoneCall, Award,
   Users, CheckCircle, Star, Clock, ChevronRight, PlayCircle,
-  Building2, Home as HomeIcon, Factory
+  Building2, Home as HomeIcon, Factory, Settings, Video, Lock,
+  Printer, Smartphone
 } from 'lucide-react'
 import './Home.css'
+import boschLogo from '../assets/Partners/bosch.jpg'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -28,11 +30,12 @@ const strengths = [
   { icon: <Users size={26} />, title: 'Fast Response Service Teams', desc: 'Dedicated technical teams ensuring quick on-site support and resolution.' },
 ]
 
+
 const solutions = [
-  { icon: <PhoneCall size={24} />, title: 'Communication Systems', desc: 'IP intercom, EPABX, enterprise telephony' },
-  { icon: <Shield size={24} />, title: 'Electronic Security', desc: 'CCTV, access control, alarm systems' },
-  { icon: <Cpu size={24} />, title: 'Automation Solutions', desc: 'Smart home, building automation' },
-  { icon: <Wifi size={24} />, title: 'Networking Infrastructure', desc: 'Structured cabling, LAN, Wi-Fi' },
+  { icon: <PhoneCall size={26} />, title: 'Communication Systems', features: ['IP intercom', 'EPABX', 'Enterprise telephony'] },
+  { icon: <Shield size={26} />, title: 'Electronic Security', features: ['CCTV', 'Access control', 'Alarm systems'] },
+  { icon: <Cpu size={26} />, title: 'Automation Solutions', features: ['Smart home', 'Building automation', 'Lighting control'] },
+  { icon: <Wifi size={26} />, title: 'Networking Infrastructure', features: ['Structured cabling', 'LAN, Wi-Fi', 'Fiber optics'] },
 ]
 
 const audiences = [
@@ -42,7 +45,20 @@ const audiences = [
   { icon: <Building2 size={20} />, label: 'Commercial Facilities' },
 ]
 
-const partners = ['Panasonic', 'NEC', 'Siemens', 'Hikvision', 'Dahua', 'Honeywell', 'Matrix', 'Samsung', 'Bosch', 'Cisco', 'Yale', 'Epson']
+const partners = [
+  { name: 'Panasonic', icon: <PhoneCall size={18} />, color: '#0058a9' },
+  { name: 'NEC', icon: <Cpu size={18} />, color: '#1a1a1a' },
+  { name: 'Siemens', icon: <Settings size={18} />, color: '#009999' },
+  { name: 'Hikvision', icon: <Shield size={18} />, color: '#ee2e24' },
+  { name: 'Dahua', icon: <Video size={18} />, color: '#e4002b' },
+  { name: 'Honeywell', icon: <Cpu size={18} />, color: '#da291c' },
+  { name: 'Matrix', icon: <Users size={18} />, color: '#00aed9' },
+  { name: 'Samsung', icon: <Smartphone size={18} />, color: '#1428a0' },
+  { name: 'Bosch', logo: boschLogo, icon: <Shield size={18} />, color: '#ff0000' },
+  { name: 'Cisco', icon: <Wifi size={18} />, color: '#049fd9' },
+  { name: 'Yale', icon: <Lock size={18} />, color: '#575b5e' },
+  { name: 'Epson', icon: <Printer size={18} />, color: '#003399' }
+]
 
 const workflowSteps = [
   { num: '01', title: 'Complaint Registration', desc: 'Voice or text-based complaint logging with priority assignment.' },
@@ -64,14 +80,14 @@ export default function Home() {
           <motion.div className="hero-left" initial="hidden" animate="visible">
             <motion.div variants={fadeUp} custom={0}>
               <span className="badge badge-gold">
-                <Star size={12} fill="currentColor" /> Trusted Since 1992 · 33+ Years
+                < Award size={12} fill="currentColor" /> Authorized Solution Partner for 15+ Brands
               </span>
             </motion.div>
             <motion.h1 variants={fadeUp} custom={1} className="hero-title">
               Reliable Technology<br />Solutions <span className="hero-accent">Since 1992</span>
             </motion.h1>
             <motion.p variants={fadeUp} custom={2} className="hero-sub">
-              Delivering communication, security, automation and networking solutions supported 
+              Delivering communication, security, automation and networking solutions supported
               by strong service infrastructure and experienced technical teams across Gujarat.
             </motion.p>
             <motion.div variants={fadeUp} custom={3} className="hero-ctas">
@@ -161,12 +177,12 @@ export default function Home() {
               <h2 className="section-title">Three Decades of<br /><span className="highlight">Technology Excellence</span></h2>
               <div className="divider" />
               <p className="section-sub">
-                Sunotronics India Pvt. Ltd. has over three decades of experience delivering 
-                integrated electronic security, telecom and automation solutions across residential, 
+                Sunotronics India Pvt. Ltd. has over three decades of experience delivering
+                integrated electronic security, telecom and automation solutions across residential,
                 commercial and institutional environments.
               </p>
               <p className="section-sub" style={{ marginTop: 16, fontSize: '1rem' }}>
-                The company focuses not only on product supply but also on structured service support 
+                The company focuses not only on product supply but also on structured service support
                 that ensures long-term system reliability and customer satisfaction.
               </p>
               <div className="about-actions">
@@ -216,18 +232,26 @@ export default function Home() {
             {solutions.map((sol, i) => (
               <motion.div
                 key={i}
-                className="sol-card"
+                className="solution-tile"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12 }}
               >
-                <div className="sol-icon">
-                  {sol.icon}
+                <div className="sol-tile-header">
+                  <div className="sol-icon-box">
+                    {sol.icon}
+                  </div>
+                  <h3 className="sol-tile-title">{sol.title}</h3>
                 </div>
-                <h3 className="sol-title">{sol.title}</h3>
-                <p className="sol-desc">{sol.desc}</p>
-                <Link to="/solutions" className="sol-link">
+                <ul className="sol-features-list">
+                  {sol.features.map((f, fi) => (
+                    <li key={fi} className="sol-feature-item">
+                      <ChevronRight size={13} className="sol-feature-chevron" /> {f}
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/solutions" className="sol-tile-link">
                   Learn more <ArrowRight size={13} />
                 </Link>
               </motion.div>
@@ -250,7 +274,7 @@ export default function Home() {
               <h2 className="section-title" style={{ color: '#fff' }}>Structured Service<br />Lifecycle Management</h2>
               <div className="divider" style={{ background: 'linear-gradient(90deg, var(--accent-light), rgba(255,255,255,0.3))' }} />
               <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, marginBottom: 28, maxWidth: 460 }}>
-                Sunotronics operates a transparent repair and service management process, giving 
+                Sunotronics operates a transparent repair and service management process, giving
                 customers real-time visibility from complaint registration to closure confirmation.
               </p>
               <div className="workflow-features">
@@ -286,38 +310,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CORE STRENGTHS ── */}
-      <section className="section bg-white">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 52 }}>
-            <span className="section-label">Why Choose Us</span>
-            <h2 className="section-title">Our Core <span className="highlight">Strengths</span></h2>
-          </div>
-          <div className="grid-3">
-            {strengths.map((item, i) => (
-              <motion.div
-                key={i}
-                className="strength-card card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <div className="icon-circle icon-circle-primary" style={{ width: 54, height: 54, marginBottom: 18 }}>
-                  {item.icon}
-                </div>
-                <h3 style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: 10 }}>
-                  {item.title}
-                </h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
-                  {item.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── PARTNER STRIP ── */}
       <section className="section-sm bg-light">
         <div className="container">
@@ -327,9 +319,27 @@ export default function Home() {
               Trusted Global Technology Brands
             </h3>
           </div>
-          <div className="partners-strip">
+          <div className="partners-grid-new">
             {partners.map((p, i) => (
-              <div key={i} className="partner-logo">{p}</div>
+              <motion.div
+                key={i}
+                className="partner-badge-pill"
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+              >
+                <div className="partner-hex-icon" style={{ '--brand-color': p.color }}>
+                  {p.logo ? (
+                    <img src={p.logo} alt={`${p.name} logo`} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '8px', zIndex: 3, position: 'relative' }} />
+                  ) : (
+                    p.icon
+                  )}
+                </div>
+                <div className="partner-pill-body">
+                  <span className="partner-brand-name">{p.name}</span>
+                </div>
+              </motion.div>
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: 28 }}>

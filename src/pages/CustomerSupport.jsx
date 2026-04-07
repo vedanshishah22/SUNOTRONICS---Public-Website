@@ -80,7 +80,7 @@ export default function CustomerSupport() {
                 </div>
                 <h3 style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: 10, fontSize: '1rem' }}>{opt.title}</h3>
                 <p style={{ fontSize: '0.87rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 20 }}>{opt.desc}</p>
-                {opt.href.startsWith('tel') ? (
+                {opt.href.startsWith('tel') || opt.href.startsWith('#') ? (
                   <a href={opt.href} className="btn-primary" style={{ padding: '10px 20px', fontSize: '0.85rem' }}>
                     {opt.cta} <ArrowRight size={14} />
                   </a>

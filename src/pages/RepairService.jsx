@@ -2,70 +2,70 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight, CheckCircle, MessageSquare, Search, FileText,
-  ThumbsUp, Settings, PackageCheck, CreditCard, PhoneCall, Bell
+  ThumbsUp, Settings, PackageCheck, CreditCard, PhoneCall, Bell, Wrench
 } from 'lucide-react'
 import './RepairService.css'
 
 const workflowSteps = [
   {
-    icon: <MessageSquare size={22} />,
-    num: '01',
-    title: 'Complaint Registration',
-    desc: 'Customers log service requests via voice call or text. Each complaint is assigned a unique tracking ID immediately.',
+    icon: <MessageSquare size={32} />,
+    color: '#003366',
+    title: 'Easy Registration',
+    desc: 'Reach out via phone, text, or our digital portal to instantly log your service request.',
   },
   {
-    icon: <Search size={22} />,
-    num: '02',
-    title: 'Service Request Tracking',
-    desc: 'The request is logged in the service management system with priority classification and engineer assignment.',
+    icon: <Search size={32} />,
+    color: '#004a99',
+    title: 'Rapid Assignment',
+    desc: 'A dedicated engineer is immediately assigned and scheduled based on your priority and convenience.',
   },
   {
-    icon: <Settings size={22} />,
-    num: '03',
-    title: 'Repair Evaluation',
-    desc: 'Certified technicians perform a comprehensive fault diagnosis and document their findings with full transparency.',
+    icon: <Settings size={32} />,
+    color: '#00acc1',
+    title: 'Comprehensive Diagnosis',
+    desc: 'Our certified technicians visit you to safely diagnose the unit and pinpoint the exact issue.',
   },
   {
-    icon: <FileText size={22} />,
-    num: '04',
-    title: 'Estimation & Approval',
-    desc: 'An itemised cost estimate is shared with the customer for approval before any repair work commences.',
+    icon: <FileText size={32} />,
+    color: '#007c91',
+    title: 'Transparent Estimate',
+    desc: 'You receive a clear, upfront cost breakdown detailing the fix with absolutely zero hidden fees.',
   },
   {
-    icon: <PackageCheck size={22} />,
-    num: '05',
-    title: 'Repair & Spare Tracking',
-    desc: 'The technician executes repairs using quality-verified spares with real-time spare availability tracking.',
+    icon: <ThumbsUp size={32} />,
+    color: '#26c6da',
+    title: 'Customer Approval',
+    desc: 'We pause the process completely. We only start the repair once you give us the green light.',
   },
   {
-    icon: <Settings size={22} />,
-    num: '06',
-    title: 'Installation Scheduling',
-    desc: 'When hardware returns from service, a reinstallation visit is scheduled at customer convenience.',
+    icon: <Wrench size={32} />,
+    color: '#f5a623',
+    title: 'Precision Repair',
+    desc: 'Using genuine certified spares, our workshop restores your system back to perfect health.',
   },
   {
-    icon: <CreditCard size={22} />,
-    num: '07',
-    title: 'Billing & Payment',
-    desc: 'A detailed service invoice is generated with billing support for AMC-covered and out-of-warranty units.',
+    icon: <CheckCircle size={32} />,
+    color: '#001a33',
+    title: 'Quality Assurance',
+    desc: 'The repaired unit undergoes rigorous load testing to guarantee reliable, long-term stability.',
   },
   {
-    icon: <CheckCircle size={22} />,
-    num: '08',
-    title: 'Closure Confirmation',
-    desc: 'Service is closed only after customer confirmation. Service history is updated for future reference.',
+    icon: <PackageCheck size={32} />,
+    color: '#003366',
+    title: 'Delivery & Closure',
+    desc: 'The system is safely reinstalled at your site, closing the loop only when you are 100% satisfied.',
   },
 ]
 
 const capabilities = [
-  { icon: <PhoneCall size={18} />, title: 'Voice & Text Complaint Logging', desc: 'Multi-channel complaint intake via phone or written request.' },
-  { icon: <Bell size={18} />, title: 'Priority-Based Handling', desc: 'Complaints classified by urgency — critical, high, normal.' },
-  { icon: <CheckCircle size={18} />, title: 'AMC Eligibility Detection', desc: 'Automatic check against active AMC contracts before billing.' },
-  { icon: <PackageCheck size={18} />, title: 'Spare Parts Tracking', desc: 'Real-time spare availability tracking and procurement coordination.' },
-  { icon: <ThumbsUp size={18} />, title: 'Approval Workflows', desc: 'Formal estimation approval before any chargeable repair work.' },
-  { icon: <Bell size={18} />, title: 'Follow-Up Reminders', desc: 'Automated follow-up scheduling for pending job closure.' },
-  { icon: <Search size={18} />, title: 'Service History Visibility', desc: 'Complete service records for every customer asset maintained.' },
-  { icon: <FileText size={18} />, title: 'Billing Support', desc: 'Structured invoice generation with payment tracking.' },
+  { icon: <PhoneCall size={20} />, title: 'Voice & Text Complaint Logging', desc: 'Multi-channel complaint intake via phone or written request.', color: '#003366' },
+  { icon: <Bell size={20} />, title: 'Priority-Based Handling', desc: 'Complaints classified by urgency — critical, high, normal.', color: '#004a99' },
+  { icon: <CheckCircle size={20} />, title: 'AMC Eligibility Detection', desc: 'Automatic check against active AMC contracts before billing.', color: '#00acc1' },
+  { icon: <PackageCheck size={20} />, title: 'Spare Parts Tracking', desc: 'Real-time spare availability tracking and procurement coordination.', color: '#007c91' },
+  { icon: <ThumbsUp size={20} />, title: 'Approval Workflows', desc: 'Formal estimation approval before any chargeable repair work.', color: '#003366' },
+  { icon: <Bell size={20} />, title: 'Follow-Up Reminders', desc: 'Automated follow-up scheduling for pending job closure.', color: '#004a99' },
+  { icon: <Search size={20} />, title: 'Service History Visibility', desc: 'Complete service records for every customer asset maintained.', color: '#00acc1' },
+  { icon: <FileText size={20} />, title: 'Billing Support', desc: 'Structured invoice generation with payment tracking.', color: '#f5a623' },
 ]
 
 export default function RepairService() {
@@ -101,25 +101,29 @@ export default function RepairService() {
             </p>
           </div>
 
-          <div className="workflow-detailed">
-            <div className="workflow-connector-line" />
+          <div className="workflow-snake-grid">
             {workflowSteps.map((step, i) => (
               <motion.div
                 key={i}
-                className={`workflow-detail-item ${i % 2 === 0 ? 'flow-left' : 'flow-right'}`}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                className="wf-shape-card-wrapper"
+                style={{ '--card-color': step.color }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
               >
-                <div className="workflow-detail-card">
-                  <div className="workflow-detail-num">{step.num}</div>
-                  <div className="workflow-detail-icon">{step.icon}</div>
-                  <h3 className="workflow-detail-title">{step.title}</h3>
-                  <p className="workflow-detail-desc">{step.desc}</p>
+                {/* The colored background shape that acts as border and arrow */}
+                <div className="wf-shape-backdrop">
+                  <div className="wf-backdrop-arrow"></div>
                 </div>
-                <div className="workflow-detail-dot">
-                  <div className="workflow-dot-inner" />
+                
+                {/* The white content card on top */}
+                <div className="wf-content-card">
+                  <div className="wf-icon-box">
+                    {step.icon}
+                  </div>
+                  <h3 className="wf-card-title">{step.title}</h3>
+                  <p className="wf-card-desc">{step.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -134,21 +138,24 @@ export default function RepairService() {
             <span className="section-label">System Capabilities</span>
             <h2 className="section-title">What Our Service System <span className="highlight">Supports</span></h2>
           </div>
-          <div className="grid-4">
+          <div className="cap-feature-grid">
             {capabilities.map((cap, i) => (
               <motion.div
                 key={i}
-                className="cap-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                className="cap-feature-row"
+                style={{ '--cap-color': cap.color }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ delay: i * 0.06 }}
               >
-                <div className="icon-circle icon-circle-primary" style={{ width: 48, height: 48, marginBottom: 16 }}>
+                <div className="cap-feature-icon">
                   {cap.icon}
                 </div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8 }}>{cap.title}</h4>
-                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{cap.desc}</p>
+                <div className="cap-feature-body">
+                  <h4 className="cap-feature-title">{cap.title}</h4>
+                  <p className="cap-feature-desc">{cap.desc}</p>
+                </div>
               </motion.div>
             ))}
           </div>
