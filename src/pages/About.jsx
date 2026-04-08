@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle, Award, Users, Wrench, Shield, Clock } from 'lucide-react'
 import './About.css'
+import { yearsOfExp } from '../utils/experience'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -29,7 +30,7 @@ const services = [
 ]
 
 const strengths = [
-  { icon: <Award size={22} />, title: '33+ Years', sub: 'Industry Experience' },
+  { icon: <Award size={22} />, title: `${yearsOfExp}+ Years`, sub: 'Industry Experience' },
   { icon: <Users size={22} />, title: '500+', sub: 'Happy Clients' },
   { icon: <Wrench size={22} />, title: 'End-to-End', sub: 'Technical Support' },
   { icon: <Shield size={22} />, title: 'Multi-Brand', sub: 'Solution Expertise' },
@@ -65,7 +66,7 @@ export default function About() {
               <div className="divider" />
               <p className="section-sub">
                 Sunotronics India Pvt. Ltd. has been serving clients in communication, surveillance,
-                automation and allied technology domains for more than three decades.
+                automation and allied technology domains for {yearsOfExp} years.
               </p>
               <p style={{ marginTop: 16, color: 'var(--text-secondary)', lineHeight: 1.8 }}>
                 The company began with telecom systems and gradually expanded into electronic security

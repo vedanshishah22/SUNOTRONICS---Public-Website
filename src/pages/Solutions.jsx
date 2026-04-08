@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, PhoneCall, Shield, Cpu, Wifi, Lock, Monitor, Speaker } from 'lucide-react'
 import './Solutions.css'
+import { yearsOfExp } from '../utils/experience'
 
 const solutions = [
   {
@@ -90,7 +91,7 @@ export default function Solutions() {
               Complete Technology <br /><span style={{ color: 'var(--accent-light)' }}>Solutions Portfolio</span>
             </h1>
             <p style={{ color: 'rgba(255,255,255,0.75)', maxWidth: 560, lineHeight: 1.8 }}>
-              From communication and security infrastructure to automation and networking — a comprehensive suite of solutions backed by 33+ years of expertise.
+              From communication and security infrastructure to automation and networking — a comprehensive suite of solutions backed by {yearsOfExp}+ years of expertise.
             </p>
           </motion.div>
         </div>

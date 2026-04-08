@@ -7,6 +7,7 @@ import {
   Printer, Smartphone
 } from 'lucide-react'
 import './Home.css'
+import { yearsOfExp } from '../utils/experience'
 import boschLogo from '../assets/Partners/bosch.jpg'
 
 const fadeUp = {
@@ -15,14 +16,14 @@ const fadeUp = {
 }
 
 const stats = [
-  { number: '33+', label: 'Years of Experience', sub: 'Since 1992' },
+  { number: `${yearsOfExp}+`, label: 'Years of Experience', sub: 'Since 1992' },
   { number: '2000+', label: 'Projects Delivered', sub: 'Across Gujarat' },
   { number: '500+', label: 'Happy Clients', sub: 'Corporate & Residential' },
   { number: '50+', label: 'Expert Technicians', sub: 'Certified Engineers' },
 ]
 
 const strengths = [
-  { icon: <Award size={26} />, title: '33+ Years Industry Experience', desc: 'Deep domain expertise built over three decades of serving clients across sectors.' },
+  { icon: <Award size={26} />, title: `${yearsOfExp}+ Years Industry Experience`, desc: 'Deep domain expertise built over three decades of serving clients across sectors.' },
   { icon: <Wrench size={26} />, title: 'Dedicated Repair Infrastructure', desc: 'Structured service centre with spare tracking, diagnostics and repair lifecycle management.' },
   { icon: <Shield size={26} />, title: 'Multi-Brand Solution Expertise', desc: 'Authorised partner for Panasonic, NEC, Siemens, Honeywell, Hikvision and 15+ brands.' },
   { icon: <Clock size={26} />, title: 'AMC-Based Maintenance', desc: 'Annual Maintenance Contracts ensuring uninterrupted system performance and priority service.' },
@@ -134,7 +135,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="hero-stat-float">
-                <div className="stat-number" style={{ fontSize: '2rem' }}>33+</div>
+                <div className="stat-number" style={{ fontSize: '2rem' }}>{yearsOfExp}+</div>
                 <div style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>Years Trusted</div>
               </div>
             </div>

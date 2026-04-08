@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Phone, Mail, MapPin, ArrowRight, Shield, Clock, Award } from 'lucide-react'
 import './Footer.css'
+import { yearsOfExp } from '../utils/experience'
 import sunoLogo from '../assets/Sunotronics logo.png'
 
 const footerLinks = {
@@ -24,7 +25,7 @@ const footerLinks = {
 }
 
 const trustBadges = [
-  { icon: <Award size={16} />, label: '33+ Years Experience' },
+  { icon: <Award size={16} />, label: `${yearsOfExp}+ Years Experience` },
   { icon: <Shield size={16} />, label: 'Licensed & Certified' },
   { icon: <Clock size={16} />, label: 'Fast Response Teams' },
 ]
@@ -105,7 +106,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <p>© 2024 Sunotronics India Pvt. Ltd. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Sunotronics India Pvt. Ltd. All rights reserved.</p>
           <p className="footer-bottom-right">Ahmedabad, Gujarat, India</p>
         </div>
       </div>
