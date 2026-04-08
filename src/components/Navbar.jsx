@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { Menu, X, Phone, ChevronDown } from 'lucide-react'
+import { Menu, X, ChevronDown } from 'lucide-react'
 import './Navbar.css'
 
 import sunoLogo from '../assets/Sunotronics logo.png'
@@ -61,12 +61,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* CTA */}
         <div className="nav-cta">
-          <a href="tel:07927490373" className="nav-phone">
-            <Phone size={14} />
-            <span>079-27490373</span>
-          </a>
           <Link to="/contact" className="btn-primary" style={{ padding: '10px 22px', fontSize: '0.87rem' }}>
             Request Service
           </Link>
@@ -94,9 +89,6 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="mobile-footer">
-            <a href="tel:07927490373" className="mobile-phone">
-              <Phone size={16} /> 079-27490373
-            </a>
             <Link to="/contact" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
               Request Service
             </Link>
