@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle, Award, Users, Wrench, Shield, Clock } from 'lucide-react'
+import { ArrowRight, CheckCircle, Award, Users, Wrench, Shield, Clock, Eye, Target, HeartHandshake, ServerCog, ClipboardList, TrendingUp, Link2 } from 'lucide-react'
 import './About.css'
 import { yearsOfExp } from '../utils/experience'
 
@@ -164,6 +164,103 @@ export default function About() {
                 <span>{s}</span>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Vision & Mission */}
+      <section className="section vm-section">
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: 52 }}>
+            <span className="section-label">Our Purpose</span>
+            <h2 className="section-title">Vision &amp; <span className="highlight">Mission</span></h2>
+            <p className="section-sub" style={{ margin: '0 auto' }}>
+              Guiding principles that define how we serve our customers and grow as a technology partner.
+            </p>
+          </div>
+
+          <div className="vm-cards-grid">
+
+            {/* Vision Card */}
+            <motion.div
+              className="vm-card vm-card--vision"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
+            >
+              <div className="vm-card-header">
+                <div className="vm-icon-wrap vm-icon-wrap--blue">
+                  <Eye size={26} />
+                </div>
+                <div>
+                  <p className="vm-eyebrow">Our Vision</p>
+                  <h3 className="vm-card-title">The Future We Build Toward</h3>
+                </div>
+              </div>
+              <div className="vm-divider" />
+              <p className="vm-body">
+                To be a trusted technology solutions partner known for delivering reliable infrastructure, responsive service support, and long-term value to customers across residential, commercial, and institutional environments.
+              </p>
+              <p className="vm-body" style={{ marginTop: 14 }}>
+                We aim to strengthen customer confidence through consistent service quality, structured repair coordination, and continuous improvement in technical capabilities.
+              </p>
+              <div className="vm-badge-wrap">
+                <span className="vm-badge">Reliable Infrastructure</span>
+                <span className="vm-badge">Responsive Support</span>
+                <span className="vm-badge">Long-term Value</span>
+              </div>
+            </motion.div>
+
+            {/* Mission Card */}
+            <motion.div
+              className="vm-card vm-card--mission"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.4, 0, 0.2, 1] }}
+            >
+              <div className="vm-card-header">
+                <div className="vm-icon-wrap vm-icon-wrap--indigo">
+                  <Target size={26} />
+                </div>
+                <div>
+                  <p className="vm-eyebrow">Our Mission</p>
+                  <h3 className="vm-card-title">How We Serve Every Day</h3>
+                </div>
+              </div>
+              <div className="vm-divider vm-divider--indigo" />
+              <p className="vm-body">
+                Our mission is to provide dependable technology solutions supported by strong installation, maintenance, and repair services that ensure uninterrupted system performance.
+              </p>
+              <p className="vm-body" style={{ marginTop: 14 }}>
+                We focus on building long-term customer relationships through transparent service coordination, timely response, and reliable lifecycle support for every system we deliver.
+              </p>
+
+              {/* Highlight Points */}
+              <div className="vm-highlights">
+                {[
+                  { icon: <HeartHandshake size={16} />, text: 'Customer-first service' },
+                  { icon: <ServerCog size={16} />, text: 'Reliable technical support' },
+                  { icon: <ClipboardList size={16} />, text: 'Transparent coordination' },
+                  { icon: <TrendingUp size={16} />, text: 'Continuous improvement' },
+                  { icon: <Link2 size={16} />, text: 'Long-term maintenance' },
+                ].map((point, i) => (
+                  <motion.div
+                    key={i}
+                    className="vm-highlight-item"
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 + i * 0.07 }}
+                  >
+                    <span className="vm-highlight-icon">{point.icon}</span>
+                    <span>{point.text}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
           </div>
         </div>
       </section>
